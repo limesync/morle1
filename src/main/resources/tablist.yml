@@ -1,0 +1,179 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              MobRealms - Tablist Configuration            ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# General settings
+enabled: true
+update_interval: 100
+
+# Header configuration
+header:
+  # Enable animated header
+  animated: true
+  # Animation speed (in ticks, 20 = 1 second)
+  animation_speed: 60
+
+  # Static header (used if animated is false)
+  static:
+    - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - ""
+    - "    &b&lMOBREALMS"
+    - "  &7Conquer the Realms"
+    - ""
+    - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+  # Animated header frames
+  frames:
+    frame1:
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      - ""
+      - "    &b&lMOBREALMS"
+      - "  &7Conquer the Realms"
+      - ""
+      - "&7Players: &f{online}&7/&f{max_players}"
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    frame2:
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      - ""
+      - "    &f&lMOB&b&lREALMS"
+      - "  &7Level Up &8│ &7Kill Mobs"
+      - ""
+      - "&7Players: &f{online}&7/&f{max_players}"
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    frame3:
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      - ""
+      - "    &b&lMOBREALMS"
+      - "  &7Epic Battles Await"
+      - ""
+      - "&7Players: &f{online}&7/&f{max_players}"
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+# Footer configuration
+footer:
+  # Enable animated footer
+  animated: true
+  # Animation speed (in ticks, 20 = 1 second)
+  animation_speed: 80
+
+  # Static footer (used if animated is false)
+  static:
+    - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - ""
+    - "  &7Class: &f{class} &8│ &7Level: &f{level}"
+    - "  &6⛁ {coins} &8│ &c⚔ {kills} Kills"
+    - ""
+    - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+  # Animated footer frames
+  frames:
+    frame1:
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      - ""
+      - "  &7Class: &f{class} {class_symbol}"
+      - "  &b⚔ Level {level} &8│ &6⛁ {coins}"
+      - ""
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    frame2:
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      - ""
+      - "  &7Realm: &f{realm}"
+      - "  &c⚔ {kills} &8│ &7☠ {deaths} &8│ &aK/D {kdr}"
+      - ""
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    frame3:
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      - ""
+      - "  &7Progress: &f{xp}&7/&f{xp_required} XP"
+      - "  {xp_progress_bar}"
+      - ""
+      - "&7&m━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+# Player name format in tablist
+player_name:
+  # Enable custom player name formatting
+  enabled: true
+
+  # Format: {prefix} {name} {suffix}
+  # Prefix format (supports placeholders)
+  prefix:
+    enabled: true
+    # Use LuckPerms prefix if available
+    use_luckperms: true
+    # Custom prefix format (used if no LuckPerms or as fallback)
+    format: "&7[{level}&7] "
+    # Show rank before level
+    show_rank: true
+    rank_format: "{rank} "
+
+  # Player name color
+  name_color: "&f"
+
+  # Suffix format
+  suffix:
+    enabled: true
+    format: " &8[&7{class_short}&8]"
+    # Show class symbol
+    show_class_symbol: true
+
+  # Class short names for suffix
+  class_short_names:
+    warrior: "W"
+    mage: "M"
+    archer: "A"
+    rogue: "R"
+
+# Player sorting in tablist
+sorting:
+  # Enable custom sorting
+  enabled: true
+  # Sort by: LEVEL, RANK, NAME, KILLS, COINS
+  primary: "RANK"
+  secondary: "LEVEL"
+  tertiary: "NAME"
+  # Reverse order (highest first)
+  reverse: true
+
+# Ping colors
+ping_colors:
+  enabled: true
+  excellent: "&a"  # < 50ms
+  good: "&e"       # < 100ms
+  medium: "&6"     # < 150ms
+  poor: "&c"       # < 250ms
+  terrible: "&4"   # >= 250ms
+
+# Special indicators
+indicators:
+  # AFK indicator
+  afk:
+    enabled: true
+    format: " &7[AFK]"
+  # Combat indicator
+  combat:
+    enabled: true
+    format: " &c[⚔]"
+  # Admin/Staff indicator
+  staff:
+    enabled: true
+    format: " &c[★]"
+    # Permission required: mobrealms.staff
+  # VIP indicator
+  vip:
+    enabled: true
+    format: " &6[VIP]"
+    # Permission required: mobrealms.vip
+
+# World-specific tablist
+world_specific:
+  enabled: false
+  worlds:
+    lobby:
+      header:
+        static:
+          - "&b&lMOBREALMS &7- &fLobby"
+          - "&7Select your realm!"
+      footer:
+        static:
+          - "&7Your Level: &f{level}"
+          - "&6Your Coins: &f{coins}"

@@ -1,0 +1,212 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              MobRealms - Nametag Configuration            ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# General settings
+enabled: true
+update_interval: 40
+
+# Nametag format: {prefix} {name} {suffix}
+format:
+  # Prefix configuration
+  prefix:
+    enabled: true
+
+    # Use LuckPerms rank/prefix
+    use_luckperms: true
+
+    # Show level
+    show_level: true
+    level_format: "&7[{level}&7]"
+
+    # Show rank (from LuckPerms)
+    show_rank: true
+    rank_format: "{rank}"
+
+    # Strip colors from rank
+    strip_rank_colors: false
+
+    # Complete prefix format
+    # Available: {level}, {rank}, {class_symbol}, {health_percentage}
+    template: "{rank} &7[{level}&7] "
+
+  # Player name configuration
+  name:
+    # Base color for player name
+    color: "&f"
+
+    # Color based on health
+    health_color:
+      enabled: true
+      high: "&a"      # > 75%
+      medium: "&e"    # 50-75%
+      low: "&6"       # 25-50%
+      critical: "&c"  # < 25%
+
+    # Color based on class
+    class_color:
+      enabled: false
+      warrior: "&c"
+      mage: "&d"
+      archer: "&a"
+      rogue: "&7"
+
+  # Suffix configuration
+  suffix:
+    enabled: true
+
+    # Show class
+    show_class: true
+    class_format: " &8[{class_symbol}&8]"
+
+    # Show health
+    show_health: false
+    health_format: " &c{health}&7/&c{max_health}"
+
+    # Complete suffix template
+    template: " &8[{class_symbol}&8]"
+
+# Class symbols
+class_symbols:
+  warrior: "&c⚔"
+  mage: "&d✦"
+  archer: "&a➶"
+  rogue: "&7⚡"
+  none: "&7?"
+
+# Health display above nametag (hologram style)
+health_display:
+  enabled: true
+  # Update interval (in ticks)
+  update_interval: 10
+
+  # Format
+  format: "&c❤ {health}&7/&c{max_health}"
+
+  # Show percentage
+  show_percentage: true
+  percentage_format: "&7({health_percentage}%)"
+
+  # Show health bar
+  show_bar: true
+  bar:
+    length: 10
+    filled_character: "█"
+    empty_character: "░"
+    # Color gradient based on health
+    gradient:
+      enabled: true
+      high: "&a"
+      medium: "&e"
+      low: "&6"
+      critical: "&c"
+
+  # Only show when damaged
+  only_when_damaged: true
+
+  # Hide after X seconds of not taking damage
+  hide_after: 5
+
+# Special indicators in nametag
+indicators:
+  # AFK indicator
+  afk:
+    enabled: true
+    position: "SUFFIX"  # PREFIX, SUFFIX, ABOVE, BELOW
+    format: " &7[AFK]"
+
+  # Combat indicator
+  combat:
+    enabled: true
+    position: "PREFIX"
+    format: "&c[⚔] "
+
+  # Staff/Admin indicator
+  staff:
+    enabled: true
+    position: "PREFIX"
+    format: "&c[★] "
+    permission: "mobrealms.staff"
+
+  # VIP indicator
+  vip:
+    enabled: true
+    position: "PREFIX"
+    format: "&6[VIP] "
+    permission: "mobrealms.vip"
+
+  # Killstreak indicator
+  killstreak:
+    enabled: true
+    position: "SUFFIX"
+    minimum: 5
+    format: " &6[🔥{killstreak}]"
+
+  # Party indicator
+  party:
+    enabled: true
+    position: "SUFFIX"
+    format: " &d[Party]"
+
+# Team configuration (for team-based gameplay)
+teams:
+  enabled: false
+  # Color players based on team
+  color_by_team: true
+
+  # Show team prefix
+  show_team_prefix: true
+  team_prefix_format: "&7[{team}&7] "
+
+  # Hide nametags of enemy teams
+  hide_enemies: false
+
+  # Show nametags through walls for teammates
+  teammates_through_walls: true
+
+# Visibility settings
+visibility:
+  # Hide nametags at distance (in blocks)
+  max_distance: 64
+
+  # Fade out distance (start fading at this distance)
+  fade_distance: 48
+
+  # Hide nametags when sneaking
+  hide_when_sneaking: false
+
+  # Hide for vanished players
+  hide_vanished: true
+
+# Rank priorities (for nametag ordering)
+# Higher priority = shown above others
+rank_priorities:
+  owner: 1000
+  admin: 900
+  moderator: 800
+  helper: 700
+  vip: 500
+  default: 100
+
+# Custom nametags for specific players (UUID-based)
+custom_nametags:
+  enabled: false
+  players: {}
+    # Example:
+    # "uuid-here":
+    #   prefix: "&c[OWNER] "
+    #   name_color: "&c"
+    #   suffix: " &c[MAX]"
+
+# World-specific nametags
+world_specific:
+  enabled: false
+  worlds:
+    lobby:
+      format:
+        prefix:
+          template: "{rank} "
+        name:
+          color: "&f"
+        suffix:
+          template: " &7[Lv{level}]"

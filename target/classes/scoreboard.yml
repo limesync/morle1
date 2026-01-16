@@ -1,0 +1,159 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              MobRealms - Scoreboard Configuration         ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# General settings
+enabled: true
+update_interval: 20
+
+# Title configuration (supports animations)
+title:
+  # Enable animated title
+  animated: true
+  # Animation speed (in ticks, 20 = 1 second)
+  animation_speed: 40
+  # Title frames for animation
+  frames:
+    - "&b&lMOB&f&lREALMS"
+    - "&f&lMOB&b&lREALMS"
+    - "&b&lMOB&f&lREALMS"
+    - "&f&lMOB&b&lREALMS"
+  # Static title (used if animated is false)
+  static: "&b&lMOBREALMS"
+
+# Border configuration
+borders:
+  top: "&7&m━━━━━━━━━━━━━━━━"
+  bottom: "&7&m━━━━━━━━━━━━━━━━"
+  use_top: true
+  use_bottom: true
+
+# Number formatting
+number_format:
+  enabled: true
+  # Format large numbers (1000 = 1k, 1000000 = 1m)
+  use_short_format: true
+  # Decimal places for short format
+  decimal_places: 1
+
+# Lines configuration (order matters!)
+# Available placeholders: {player}, {level}, {xp}, {xp_required}, {xp_progress},
+# {coins}, {kills}, {deaths}, {kdr}, {class}, {realm}, {online}, {max_players},
+# {combat_timer}, {killstreak}, {rank}
+lines:
+  1:
+    enabled: true
+    text: ""
+  2:
+    enabled: true
+    text: "&7Player: &f{player}"
+  3:
+    enabled: true
+    text: "&7Rank: {rank}"
+  4:
+    enabled: true
+    text: ""
+  5:
+    enabled: true
+    text: "&b⚔ &7Level: &f{level}"
+  6:
+    enabled: true
+    text: "&b⚡ &7XP: &f{xp}&7/&f{xp_required}"
+    # Show progress bar
+    show_progress_bar: true
+    progress_bar:
+      length: 10
+      filled_char: "█"
+      empty_char: "░"
+      filled_color: "&a"
+      empty_color: "&7"
+  7:
+    enabled: true
+    text: "&6⛁ &7Coins: &f{coins}"
+  8:
+    enabled: true
+    text: ""
+  9:
+    enabled: true
+    text: "&e✦ &7Class: &f{class}"
+  10:
+    enabled: true
+    text: "&d⚔ &7Realm: &f{realm}"
+  11:
+    enabled: true
+    text: ""
+  12:
+    enabled: true
+    text: "&c⚔ &7Kills: &f{kills}"
+    # Only show if player has kills
+    show_if_zero: true
+  13:
+    enabled: true
+    text: "&7☠ &7Deaths: &f{deaths}"
+    show_if_zero: true
+  14:
+    enabled: true
+    text: "&a📊 &7K/D: &f{kdr}"
+  15:
+    enabled: false
+    text: ""
+
+# Combat timer display
+combat:
+  enabled: true
+  # Line to show combat timer on (replaces that line when in combat)
+  display_line: 11
+  text: "&c⚔ Combat: &f{combat_timer}s"
+  # Flash effect when in combat
+  flash: true
+  flash_colors:
+    - "&c"
+    - "&4"
+
+# Killstreak display
+killstreak:
+  enabled: true
+  # Minimum killstreak to show
+  minimum: 3
+  # Line to show killstreak on (replaces that line when active)
+  display_line: 15
+  text: "&6🔥 Streak: &f{killstreak}"
+
+# World-specific scoreboards
+world_specific:
+  enabled: false
+  worlds:
+    lobby:
+      title:
+        static: "&b&lLOBBY"
+      lines:
+        1:
+          enabled: true
+          text: ""
+        2:
+          enabled: true
+          text: "&7Welcome to"
+        3:
+          enabled: true
+          text: "&b&lMOBREALMS"
+        4:
+          enabled: true
+          text: ""
+        5:
+          enabled: true
+          text: "&7Players: &f{online}&7/&f{max_players}"
+        6:
+          enabled: true
+          text: ""
+        7:
+          enabled: true
+          text: "&7Your Stats:"
+        8:
+          enabled: true
+          text: "&b⚔ &7Level: &f{level}"
+        9:
+          enabled: true
+          text: "&6⛁ &7Coins: &f{coins}"
+        10:
+          enabled: true
+          text: ""
